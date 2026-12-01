@@ -92,7 +92,7 @@ def fractal_dimension_box_counting(df, columns, box_sizes=None, box_center_KD_tr
         # Result is a list of lists of the indices of all points within each box
         # Error induced by floating point precision can probably be reduced (but not done here)
         # Should calculate error due to float precision and add that to the radius as a tolerance (check the math on this if you implement it)
-        points_within_boxes = box_centers_tree.query_ball_tree(points_tree, r=(box_sizes[i] / 2) * n_dimensions, p=1)
+        points_within_boxes = box_centers_tree.query_ball_tree(points_tree, r=(box_sizes[i] / 2), p=np.inf)
 
         # Count the number of non-empty boxes
         box_counts.append(len(points_within_boxes) - points_within_boxes.count([]))
